@@ -1,4 +1,7 @@
 const experiment_config = {
+  estimatedDuration: "45分〜60分程度",
+  compensationYen: 1500,
+
   // パスは experiment.html を基準に指定します。
   volumeAudioPath: "./assets/practice/VOICEACTRESS100_026_006.wav",
 
@@ -48,6 +51,9 @@ const experiment_config = {
     { id: "text_atashi", text: "あたしは今日、机に置いてあった紙を三枚数えて箱に入れたのよ。" },
     { id: "text_watakushi", text: "わたくしは今日、机に置いてあった紙を三枚数えて箱に入れたのです。" },
   ],
+
+  // true にすると送信前に確認コードを入力します。どちらの設定でもコードはCSVに記録します。
+  requireConfirmationCodeInput: false,
 
   // DataPipeへの保存先とCSVファイル名の接頭辞です。
   dataPipeExperimentId: "4oeWvh1Pybs6",

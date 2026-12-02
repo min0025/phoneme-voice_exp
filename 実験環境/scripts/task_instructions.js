@@ -51,6 +51,8 @@ const text_task_steps_html = `
 `;
 
 const next_stimulus_instruction = "すべての項目に回答すると「次へ」を押せるようになります。";
+const firstBlockBreakInterval = 20;
+const firstBlockBreakDuration = "1〜2分程度";
 
 // 本実験の概要と全画面化の予告を出す最初の説明ページです。
 function createExperimentNotice(showOverview, fullscreen) {
@@ -60,7 +62,7 @@ function createExperimentNotice(showOverview, fullscreen) {
         <h1>本実験に進む前に</h1><br>
         <p style="font-size: 20px">この度は、実験にご参加くださりありがとうございます。</p>
         <p style="font-size: 20px">第1ブロックでは音声を聞いていただきます。第2・第3ブロックでは、音声を聞く課題と画面に表示された文字を読む課題を行い、それぞれの印象や想起する人物像を回答していただきます。</p>
-        <p style="font-size: 20px">実験の所要時間は、説明、事後アンケートを含めて30分程度です。</p>` : "<h1>全画面表示</h1>"}
+        <p style="font-size: 20px">実験の所要時間は、説明、休憩、事後アンケートを含めて${experiment_config.estimatedDuration}です。</p>` : "<h1>全画面表示</h1>"}
         ${fullscreen ? '<p style="font-size: 20px"><u><b>次の画面から全画面表示に切り替わります。</b></u></p>' : ""}
         <p style="font-size: 20px; margin-bottom: 50px;">内容を確認できましたら、下の「次へ」をクリックしてください。</p>
       </div>`;
@@ -142,15 +144,15 @@ const practice_intermission = {
   on_load: spaceInstructionButton,
 };
 
-function createBlockNotice(blockNumber, modality, trialCount, { afterPractice = false, halfwayBreak = false } = {}) {
+function createBlockNotice(blockNumber, modality, trialCount, { afterPractice = false, includeBreaks = false } = {}) {
   const isAudio = modality === "audio";
   const introduction = isAudio
     ? `このブロックでは、音声${trialCount}本を1本ずつ聞いて評価します。`
     : `このブロックでは、文章${trialCount}件を1件ずつ読んで評価します。`;
   const restGuidance = blockNumber > 1
     ? "休憩が必要な方は、この画面を開いたまま少し休んでください。"
-    : halfwayBreak
-      ? `${Math.floor(trialCount / 2)}試行が終わったところで、5分程度の休憩を取ります。`
+    : includeBreaks && trialCount > firstBlockBreakInterval
+      ? `${firstBlockBreakInterval}試行ごとに、${firstBlockBreakDuration}の休憩を取ります。`
       : "";
 
   return {
@@ -160,6 +162,7 @@ function createBlockNotice(blockNumber, modality, trialCount, { afterPractice = 
         <h1>第${blockNumber}ブロック</h1>
         ${afterPractice ? "<p>練習は以上です。再生と回答の流れを確認してから、本試行に進んでください。</p>" : ""}
         <p><strong>${introduction}</strong></p>
+        ${isAudio ? "" : "<p><strong>このブロックでは音声は流れませんが、イヤホンまたはヘッドホンは外さず、着けたまま進めてください。</strong></p>"}
         ${isAudio ? voice_setup_html + voice_evaluation_note_html + voice_task_steps_html : text_task_steps_html}
         <p>${next_stimulus_instruction}</p>
         ${restGuidance ? `<p><strong>${restGuidance}</strong></p>` : ""}
@@ -177,7 +180,7 @@ function createFirstBlockBreak(completed, total) {
       <section class="block-instructions">
         <h1>第1ブロックの途中休憩</h1>
         <p>${total}試行のうち${completed}試行が終わりました。</p>
-        <p><strong>画面を開いたまま、5分程度の休憩を取ってください。</strong></p>
+        <p><strong>画面を開いたまま、${firstBlockBreakDuration}の休憩を取ってください。</strong></p>
         <p>準備ができたら「再開」を押してください。</p>
       </section>
     `,

@@ -113,8 +113,9 @@ function createEvaluationTrials(stimuli, { blockNumber = null, modality, phase }
     <hr>
 
     ${isAudio ? `
-    <fieldset class="naturalness-question">
+    <fieldset class="naturalness-question" aria-describedby="naturalness-help">
       <legend>Q2. 言葉と声の組み合わせは、どの程度自然に感じられましたか？</legend>
+      <p id="naturalness-help">今聞いた声に、その言葉遣いがどの程度しっくりくるかをお答えください。</p>
       <div class="naturalness-scale">
         ${naturalness_scale.map((label, index) => `
           <label>

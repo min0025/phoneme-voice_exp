@@ -1,4 +1,4 @@
-const confirmationCode = Math.floor(Math.random() * 90000) + 10000;
+const confirmationCode = String(Math.floor(Math.random() * 90000) + 10000);
 const jsPsych = initJsPsych();
 
 function createResultFilename(isDebug) {
@@ -53,7 +53,7 @@ const confirmation_form = {
     update();
 
     form.addEventListener("submit", event => {
-      if (input.value === String(confirmationCode)) return;
+      if (input.value === confirmationCode) return;
 
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -95,7 +95,10 @@ function createDataPipeTimeline(isDebug, showCompletion) {
     action: "save",
     experiment_id: experiment_config.dataPipeExperimentId,
     filename,
-    data_string: () => jsPsych.data.get().csv(),
+    data_string: () => {
+      jsPsych.data.addProperties({ confirmation_code: confirmationCode });
+      return jsPsych.data.get().csv();
+    },
     wait_message: "<p>データを送信しています。この画面を閉じずにお待ちください。</p>",
     on_finish(data) {
       const result = data.result;
@@ -105,7 +108,8 @@ function createDataPipeTimeline(isDebug, showCompletion) {
     },
   };
 
-  if (!showCompletion) return [confirmation_form, saveTrial];
+  const timeline = experiment_config.requireConfirmationCodeInput ? [confirmation_form, saveTrial] : [saveTrial];
+  if (!showCompletion) return timeline;
 
   const resultScreen = {
     type: jsPsychHtmlKeyboardResponse,
@@ -120,5 +124,5 @@ function createDataPipeTimeline(isDebug, showCompletion) {
     },
     choices: "NO_KEYS",
   };
-  return [confirmation_form, saveTrial, resultScreen];
+  return [...timeline, resultScreen];
 }

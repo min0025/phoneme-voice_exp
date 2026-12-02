@@ -33,18 +33,20 @@ function buildExperimentTimeline() {
 
   const withGap = trials => trials.length > 0 && phases.gaps ? [...trials, gap] : trials;
   const when = (enabled, trial) => enabled ? withGap([trial]) : [];
-  const evaluation = (enabled, stimuli, options, halfwayBreak = false) => {
+  const evaluation = (enabled, stimuli, options, breakInterval = 0) => {
     if (!enabled) return [];
     const orderedStimuli = options.modality === "audio" ? jsPsych.randomization.shuffle([...stimuli]) : stimuli;
     const trials = createEvaluationTrials(orderedStimuli, options);
-    if (!halfwayBreak || trials.length < 2) return withGap(trials);
+    if (!breakInterval) return withGap(trials);
 
-    const midpoint = Math.floor(trials.length / 2);
-    return [
-      ...withGap(trials.slice(0, midpoint)),
-      ...withGap([createFirstBlockBreak(midpoint, trials.length)]),
-      ...withGap(trials.slice(midpoint)),
-    ];
+    const timeline = [];
+    for (let start = 0; start < trials.length; start += breakInterval) {
+      if (start > 0) {
+        timeline.push(...withGap([createFirstBlockBreak(start, trials.length)]));
+      }
+      timeline.push(...withGap(trials.slice(start, start + breakInterval)));
+    }
+    return timeline;
   };
 
   const fullExperiment = Object.entries(phases).every(([phase, enabled]) =>
@@ -67,9 +69,14 @@ function buildExperimentTimeline() {
     ...evaluation(phases.practice, practice_stimuli, { modality: "audio", phase: "practice" }),
     ...when(phases.block1Instructions, createBlockNotice(1, "audio", phoneme_voice_stimuli.length, {
       afterPractice: phases.practice,
-      halfwayBreak: phases.block1Break,
+      includeBreaks: phases.block1Break,
     })),
-    ...evaluation(phases.block1, phoneme_voice_stimuli, { blockNumber: 1, modality: "audio", phase: "main" }, phases.block1Break),
+    ...evaluation(
+      phases.block1,
+      phoneme_voice_stimuli,
+      { blockNumber: 1, modality: "audio", phase: "main" },
+      phases.block1Break ? firstBlockBreakInterval : 0
+    ),
     ...laterBlocks.flatMap(({ blockNumber, modality, stimuli, enabled, showInstructions }) => [
       ...when(showInstructions, createBlockNotice(blockNumber, modality, modality === "audio" ? stimuli.length : textMainTrialCount)),
       ...evaluation(enabled, stimuli, { blockNumber, modality, phase: "main" }),
