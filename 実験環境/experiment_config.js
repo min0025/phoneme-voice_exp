@@ -9,7 +9,7 @@ const experiment_config = {
   // workerId と screening は任意です。それ以外を省略したときは下の saveDebugResults が適用されます。
   enabledPhases: {
     consent: true,
-    workerId: false,
+    workerId: true,
     screening: true,
     volumeAdjustment: true,
     overview: true,

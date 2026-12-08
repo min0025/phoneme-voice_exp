@@ -54,6 +54,13 @@ const next_stimulus_instruction = "すべての項目に回答すると「次へ
 const firstBlockBreakInterval = 20;
 const firstBlockBreakDuration = "1〜2分程度";
 
+function participantResponseInstruction(postExperimentSurvey) {
+  return `
+    <strong><u>回答には、生成AIやAIエージェント（画面操作や入力を代行する機能）を使わないでください。</u></strong><br>
+    練習、本試行${postExperimentSurvey ? "、事後アンケート" : ""}は、<strong>必ず</strong>ご自身で回答してください。
+  `;
+}
+
 // 本実験の概要と全画面化の予告を出す最初の説明ページです。
 function createExperimentNotice(showOverview, fullscreen) {
   const message = `
@@ -100,6 +107,9 @@ function createPrecautionsNotice(fullscreen, postExperimentSurvey) {
             お手洗い等は、課題が始まる前にお済ませください。
             ${postExperimentSurvey ? "やむを得ない事情により課題を中断した場合は、その旨を必ず事後アンケートにご記入ください。" : ""}
           </li>
+          <li style="margin-bottom: 18px;">
+            ${participantResponseInstruction(postExperimentSurvey)}
+          </li>
           <li style="margin-bottom: 0;">
             <strong><U>これから行う課題は、個人の認知能力や深層心理を調べるためのものではありません。</U></strong>
             あまり深く考えすぎずに、リラックスして取り組んでください。
@@ -120,7 +130,10 @@ const practice_intermission = {
       <div style="max-width: 1280px; margin: 0 auto; padding: 52px 32px 72px; box-sizing: border-box; text-align: left; color: #000;">
         <h1 style="font-size: 34px; text-align: center; margin: 0 0 48px 0;">印象評価課題について</h1>
         <p style="font-size: 20px; margin: 0 0 20px 0;">
-          音声を聞く課題と、画面に表示された文を読む課題があります。それぞれについて、感じた印象や思い浮かんだ人物像を回答してください。
+          音声を聞く課題と、画面に表示された文を読む課題があります。それぞれについて、ご自身が感じた印象や思い浮かべた人物像を回答してください。
+        </p>
+        <p style="font-size: 20px; margin: 0 0 20px 0;">
+          ${participantResponseInstruction(experiment_config.enabledPhases.postExperimentSurvey)}
         </p>
         <h2 style="font-size: 22px; margin: 28px 0 16px;">音声を聞く課題（Q1〜Q4）</h2>
         ${voice_setup_html}
