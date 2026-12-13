@@ -78,7 +78,8 @@ function createEvaluationTrials(stimuli, { blockNumber = null, modality, phase }
       <b>${instructions}、Q1〜Q${lastQuestionNumber}に回答してください。</b>
   </p>
 
-  ${isAudio ? `<p style="font-size: 19px; margin-bottom: 40px;">
+  ${isAudio ? `${voice_evaluation_note_html}
+  <p style="font-size: 19px; margin-bottom: 40px;">
       <b>※音声は一度しか流れません</b>
   </p>
 
@@ -89,7 +90,6 @@ function createEvaluationTrials(stimuli, { blockNumber = null, modality, phase }
   <hr>
 
   <div id="question-area"${isAudio ? ' style="visibility: hidden; pointer-events: none;"' : ""}>
-    ${isAudio ? voice_evaluation_note_html : ""}
     <p style="font-size: 19px; margin-top: 50px;">
       <b>Q1. ${stimulusLabel}の印象について、下記の項目に最もよく当てはまるものを答えてください</b>
     </p>

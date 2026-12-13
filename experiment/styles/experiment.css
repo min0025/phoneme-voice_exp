@@ -11,11 +11,9 @@
   max-width: 980px;
   margin: 28px auto;
   padding: 16px 20px;
-  border-left: 4px solid #193543;
-  background: #f1f5f7;
   font-size: 19px;
   line-height: 1.6;
-  text-align: left;
+  text-align: center;
 }
 
 .block-instructions {

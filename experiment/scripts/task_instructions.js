@@ -36,7 +36,7 @@ const voice_setup_html = `
 
 const voice_evaluation_note_html = `
   <p class="audio-evaluation-note">
-    録音や再生の音質（ノイズや音の歪みなど）は評価に含めず、<strong>話している人の声の特徴と言葉遣い</strong>に着目して回答してください。
+    録音・再生の音質は気にせず、<strong>声の特徴と言葉遣い</strong>に着目してください。
   </p>
 `;
 

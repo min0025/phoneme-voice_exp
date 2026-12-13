@@ -1,5 +1,5 @@
 const experiment_config = {
-  estimatedDuration: "45分〜60分程度",
+  estimatedDuration: "50分〜60分程度",
   compensationYen: 1500,
 
   // パスは experiment.html を基準に指定します。
