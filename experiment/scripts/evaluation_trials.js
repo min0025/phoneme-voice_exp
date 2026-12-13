@@ -78,7 +78,10 @@ function createEvaluationTrials(stimuli, { blockNumber = null, modality, phase }
       <b>${instructions}、Q1〜Q${lastQuestionNumber}に回答してください。</b>
   </p>
 
-  ${isAudio ? `${voice_evaluation_note_html}
+  ${isAudio ? `
+  <p class="audio-evaluation-note">
+    録音・再生の音質は気にせず、<strong>声の特徴と言葉遣い</strong>に着目してください。
+  </p>
   <p style="font-size: 19px; margin-bottom: 40px;">
       <b>※音声は一度しか流れません</b>
   </p>

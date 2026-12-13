@@ -16,6 +16,12 @@
   text-align: center;
 }
 
+.audio-instruction-note {
+  border-left: 4px solid #193543;
+  background: #f1f5f7;
+  text-align: left;
+}
+
 .block-instructions {
   box-sizing: border-box;
   max-width: 1100px;
