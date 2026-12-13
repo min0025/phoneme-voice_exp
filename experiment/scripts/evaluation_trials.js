@@ -32,13 +32,13 @@ const likert_scale = [
 ];
 
 const naturalness_scale = [
-  "非常に不自然",
-  "不自然",
-  "やや不自然",
+  "まったく合っていない",
+  "合っていない",
+  "やや合っていない",
   "どちらともいえない",
-  "やや自然",
-  "自然",
-  "非常に自然",
+  "やや合っている",
+  "合っている",
+  "とてもよく合っている",
 ];
 
 // =========================
@@ -113,9 +113,8 @@ function createEvaluationTrials(stimuli, { blockNumber = null, modality, phase }
     <hr>
 
     ${isAudio ? `
-    <fieldset class="naturalness-question" aria-describedby="naturalness-help">
-      <legend>Q2. 言葉と声の組み合わせは、どの程度自然に感じられましたか？</legend>
-      <p id="naturalness-help">今聞いた声に、その言葉遣いがどの程度しっくりくるかをお答えください。</p>
+    <fieldset class="naturalness-question">
+      <legend>Q2. 今聞いた声に、その言葉遣いはどの程度合っていると感じましたか？</legend>
       <div class="naturalness-scale">
         ${naturalness_scale.map((label, index) => `
           <label>
